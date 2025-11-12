@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY FOOD COMIDA SAUDAVEL LTDA - Inovação em Alimentos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+        .hero-bg {
+            background-image: url('https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+        .accent-color {
+            color: #d4a76a;
+        }
+        .accent-bg {
+            background-color: #d4a76a;
+        }
+        .accent-border {
+            border-color: #d4a76a;
+        }
+        nav a {
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #d4a76a;
+        }
+        .section-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #d4a76a;
+        }
+        .section-heading {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 0.5rem;
+        }
+        .modal-backdrop {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s ease-in-out;
+        }
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -2.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #d4a76a;
+        }
+        .process-step:last-child::after {
+            content: '';
+        }
+        @media (max-width: 1023px) {
+            .process-step::after {
+                content: '↓';
+                right: 50%;
+                top: auto;
+                bottom: -2.5rem;
+                transform: translateX(50%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-300">
+
+    <!-- Header & Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-80 backdrop-blur-md shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <nav class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-white uppercase">
+                    MY FOOD COMIDA SAUDAVEL LTDA
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-amber-500 transition-colors">Início</a>
+                    <a href="#about" class="text-gray-300 hover:text-amber-500 transition-colors">Nossa Essência</a>
+                    <a href="#services" class="text-gray-300 hover:text-amber-500 transition-colors">O que Oferecemos</a>
+                    <a href="#why-us" class="text-gray-300 hover:text-amber-500 transition-colors">Diferenciais</a>
+                    <a href="#process" class="text-gray-300 hover:text-amber-500 transition-colors">Nosso Processo</a>
+                    <a href="#contact" class="text-gray-300 hover:text-amber-500 transition-colors">Contato</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="menu-btn" class="text-white focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </nav>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-2">
+                <a href="#home" class="block text-gray-300 hover:text-amber-500 transition-colors py-2">Início</a>
+                <a href="#about" class="block text-gray-300 hover:text-amber-500 transition-colors py-2">Nossa Essência</a>
+                <a href="#services" class="block text-gray-300 hover:text-amber-500 transition-colors py-2">O que Oferecemos</a>
+                <a href="#why-us" class="block text-gray-300 hover:text-amber-500 transition-colors py-2">Diferenciais</a>
+                <a href="#process" class="block text-gray-300 hover:text-amber-500 transition-colors py-2">Nosso Processo</a>
+                <a href="#contact" class="block text-gray-300 hover:text-amber-500 transition-colors py-2">Contato</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Screen (Hero) -->
+    <section id="home" class="h-screen min-h-[700px] flex items-center justify-center text-center text-white relative hero-bg bg-gray-800">
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        <div class="relative z-10 p-6">
+            <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-4">
+                Inovação e Sabor em Alimentos Saudáveis
+            </h1>
+            <h2 class="text-xl md:text-2xl font-light text-gray-200 max-w-3xl mx-auto">
+                Produzindo o futuro da alimentação com ingredientes de alta qualidade e processos sustentáveis.
+            </h2>
+            <button onclick="openModal('contactModal')" class="mt-10 px-8 py-3 bg-amber-600 text-white font-semibold rounded-lg shadow-md hover:bg-amber-700 transition-transform transform hover:scale-105">
+                Inicie seu Projeto
+            </button>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="py-24 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="text-left">
+                    <span class="section-title text-amber-500">MY FOOD LTDA</span>
+                    <h2 class="section-heading text-4xl font-bold text-white mb-6">Nossa Essência</h2>
+                    <p class="text-lg text-gray-400 mb-4 leading-relaxed">
+                        Na MY FOOD COMIDA SAUDAVEL LTDA, somos apaixonados por transformar ingredientes frescos em experiências gastronômicas nutritivas. Fundada em Cotia, São Paulo, nossa missão é liderar a indústria de fabricação de alimentos com um foco inflexível na saúde e no bem-estar.
+                    </p>
+                    <p class="text-gray-400 mb-4 leading-relaxed">
+                        Acreditamos que comida de verdade tem o poder de nutrir o corpo e a alma. Nossa equipe combina expertise técnica com um profundo respeito pela natureza, garantindo que cada produto que sai da nossa fábrica atenda aos mais altos padrões de qualidade.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        Estamos comprometidos com a inovação contínua, buscando novas formas de oferecer conveniência sem comprometer o valor nutricional. Somos mais do que um fabricante; somos parceiros na sua jornada para um estilo de vida mais saudável.
+                    </p>
+                </div>
+                <div>
+                    <img src="https://images.pexels.com/photos/4050315/pexels-photo-4050315.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Interior da fábrica de alimentos" class="rounded-lg shadow-2xl object-cover w-full h-[450px]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 bg-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <span class="section-title text-amber-500">Soluções</span>
+            <h2 class="section-heading text-4xl font-bold text-white mb-16">O que Oferecemos</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Service 1 -->
+                <div class="bg-gray-900 p-8 rounded-lg shadow-xl border border-gray-700 transform transition-transform hover:scale-105 duration-300">
+                    <h3 class="text-2xl font-semibold text-white mb-4">Desenvolvimento de Private Label</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Criamos linhas de produtos saudáveis exclusivas para a sua marca, desde a concepção da receita até a embalagem final. Nossa equipe de P&D colabora de perto para traduzir sua visão em produtos deliciosos e competitivos no mercado. Garantimos confidencialidade total e um processo ágil.
+                    </p>
+                </div>
+                <!-- Service 2 -->
+                <div class="bg-gray-900 p-8 rounded-lg shadow-xl border border-gray-700 transform transition-transform hover:scale-105 duration-300">
+                    <h3 class="text-2xl font-semibold text-white mb-4">Produção de Alimentos Funcionais</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Especializamo-nos na fabricação de alimentos enriquecidos, como barras de proteína, granolas e snacks funcionais. Utilizamos ingredientes selecionados que oferecem benefícios nutricionais comprovados. Nossos processos são desenhados para preservar a integridade desses nutrientes.
+                    </p>
+                </div>
+                <!-- Service 3 -->
+                <div class="bg-gray-900 p-8 rounded-lg shadow-xl border border-gray-700 transform transition-transform hover:scale-105 duration-300">
+                    <h3 class="text-2xl font-semibold text-white mb-4">Soluções de Co-packing</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Oferecemos nossa capacidade produtiva de ponta para empresas que precisam escalar sua produção. Seja para um lote piloto ou produção em larga escala, nossa infraestrutura moderna está pronta. Asseguramos um controle de qualidade rigoroso e conformidade total com as normas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="py-24 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <span class="section-title text-amber-500">Nossos Pilares</span>
+                <h2 class="section-heading text-4xl font-bold text-white mb-16">Por que nos Escolher?</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-left">
+                <!-- Feature 1 -->
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-amber-500 mb-3">Qualidade Incomparável</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Nosso compromisso começa na seleção rigorosa de matérias-primas e se estende por todo o processo fabril, monitorado por um laboratório interno de ponta.
+                    </p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-amber-500 mb-3">Inovação e Flexibilidade</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Estamos constantemente pesquisando novas tendências e tecnologias para oferecer soluções personalizadas que se adaptam às necessidades dinâmicas do mercado de alimentos saudáveis.
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold text-amber-500 mb-3">Sustentabilidade como Pilar</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Adotamos práticas de produção responsáveis, otimizando o uso de recursos e minimizando o desperdício, alinhando nosso crescimento ao respeito pelo meio ambiente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Process -->
+    <section id="process" class="py-24 bg-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <span class="section-title text-amber-500">Metodologia</span>
+            <h2 class="section-heading text-4xl font-bold text-white mb-20">Nosso Processo de Parceria</h2>
+            <div class="flex flex-col lg:flex-row justify-between items-start space-y-12 lg:space-y-0 lg:space-x-8">
+                <!-- Step 1 -->
+                <div class="flex-1 text-center relative px-4 process-step">
+                    <div class="bg-amber-600 text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg">1</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Briefing e Conceituação</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Iniciamos com uma imersão profunda em seus objetivos para entender suas necessidades. Desenvolvemos os conceitos iniciais e alinhamos as especificações técnicas.
+                    </p>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex-1 text-center relative px-4 process-step">
+                    <div class="bg-amber-600 text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg">2</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Desenvolvimento e Amostragem</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Nossa equipe de P&D formula e testa as receitas, enviando amostras para sua aprovação. Ajustamos os detalhes até alcançarmos o sabor e a textura perfeitos.
+                    </p>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex-1 text-center relative px-4">
+                    <div class="bg-amber-600 text-white rounded-full w-16 h-16 flex items-center justify-center text-2xl font-bold mx-auto mb-6 shadow-lg">3</div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Produção e Logística</h3>
+                    <p class="text-gray-400 leading-relaxed">
+                        Com o produto aprovado, iniciamos a produção em escala industrial, seguindo os mais altos padrões. Coordenamos a logística para entregar seu pedido com eficiência.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section Trigger -->
+    <section id="contact" class="py-24 bg-gray-900 text-center">
+        <div class="container mx-auto px-6">
+            <span class="section-title text-amber-500">Vamos Conversar</span>
+            <h2 class="section-heading text-4xl font-bold text-white mb-6">Inicie seu Projeto Conosco</h2>
+            <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-10">
+                Tem uma ideia ou precisa de um parceiro de fabricação confiável?
+                Nossa equipe está pronta para ajudar a transformar seu conceito em realidade.
+            </p>
+            <button onclick="openModal('contactModal')" class="px-10 py-4 bg-amber-600 text-white text-lg font-semibold rounded-lg shadow-md hover:bg-amber-700 transition-transform transform hover:scale-105">
+                Entre em Contato
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer (Contacts) -->
+    <footer class="py-16 bg-black text-gray-500">
+        <div class="container mx-auto px-6 text-center md:text-left">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold text-white mb-4">MY FOOD COMIDA SAUDAVEL LTDA</h3>
+                    <p>Inovando na fabricação de alimentos saudáveis com qualidade e sustentabilidade.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-white mb-4">Links Rápidos</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="hover:text-amber-500 transition-colors">Nossa Essência</a></li>
+                        <li><a href="#services" class="hover:text-amber-500 transition-colors">O que Oferecemos</a></li>
+                        <li><a href="#process" class="hover:text-amber-500 transition-colors">Nosso Processo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-white mb-4">Contato</h3>
+                    <p class="mb-2">
+                        <span class="font-semibold">Email:</span>
+                        <a href="mailto:info@rbcustomdesign.pro" class="hover:text-amber-500 transition-colors">info@rbcustomdesign.pro</a>
+                    </p>
+                    <p>
+                        <span class="font-semibold">Endereço:</span>
+                        Rua Princesa Isabel, 201, 06704-375, Cotia, São Paulo
+                    </p>
+                </div>
+            </div>
+            <div class="mt-12 border-t border-gray-800 pt-8 text-center">
+                <p>&copy; 2025 MY FOOD COMIDA SAUDAVEL LTDA. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 opacity-0 pointer-events-none" onclick="closeModal('contactModal')">
+        <div class="modal-content bg-gray-800 w-11/12 max-w-lg mx-auto rounded-lg shadow-2xl p-8 transform scale-95" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-semibold text-white">Fale Conosco</h3>
+                <button onclick="closeModal('contactModal')" class="text-gray-400 hover:text-white text-3xl">&times;</button>
+            </div>
+            <p class="text-gray-400 mb-6">Preencha o formulário abaixo e nossa equipe entrará em contato em breve.</p>
+            <form id="contactForm">
+                <div class="mb-5">
+                    <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Nome Completo</label>
+                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="mb-5">
+                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+                <div class="mb-8">
+                    <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Sua Mensagem</label>
+                    <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                </div>
+                <div class="text-right">
+                    <button type="submit" class="px-8 py-3 bg-amber-600 text-white font-semibold rounded-lg shadow-md hover:bg-amber-700 transition-colors">
+                        Enviar Mensagem
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 opacity-0 pointer-events-none" onclick="closeModal('successModal')">
+        <div class="modal-content bg-gray-800 w-11/12 max-w-md mx-auto rounded-lg shadow-2xl p-8 text-center transform scale-95" onclick="event.stopPropagation()">
+            <h3 class="text-2xl font-semibold text-white mb-4">Mensagem Enviada!</h3>
+            <p class="text-gray-400 mb-8">Recebemos sua solicitação. Nossa equipe entrará em contato em breve.</p>
+            <button onclick="closeModal('successModal')" class="px-8 py-3 bg-amber-600 text-white font-semibold rounded-lg shadow-md hover:bg-amber-700 transition-colors">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+
+    <script>
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.querySelector('.modal-content').classList.remove('scale-95');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.querySelector('.modal-content').classList.add('scale-95');
+        }
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Aqui você pode adicionar a lógica de envio do formulário (ex: fetch para um API)
+            // Como é um site estático, vamos apenas simular o sucesso.
+            
+            console.log('Formulário enviado (simulado)');
+            closeModal('contactModal');
+            openModal('successModal');
+            
+            // Limpa o formulário
+            e.target.reset();
+        });
+
+        // Mobile Menu Toggle
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+    </script>
+
+</body>
+</html>
